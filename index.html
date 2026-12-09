@@ -1,1 +1,1541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navalhas Barber Shop | Barbearia na Penha de França, São Paulo</title>
+  <meta name="description" content="Navalhas Barber Shop: barbearia na Penha / Penha de França, Zona Leste de São Paulo (R. Padre João, 60). Corte masculino, degradê, barba, sobrancelha e tratamentos com equipe campeã do Hair Brasil. Agende online!" />
+  <meta name="keywords" content="barbearia na Penha, barbearia Penha de França, barbearia Zona Leste São Paulo, corte masculino Penha, Navalhas Barber Shop, Isaac Trindade, Kaká Navalhas, Paraíba" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Navalhas Barber Shop — Barbearia na Penha, São Paulo" />
+  <meta property="og:description" content="Cortes, barba e acabamentos na Penha de França, Zona Leste de São Paulo. Agende seu horário pelo nosso link oficial." />
+  <meta property="og:type" content="website" />
 
+  <!-- Dados estruturados para o Google identificar o negócio local -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Navalhas Barber Shop",
+    "description": "Barbearia na Penha de França, Zona Leste de São Paulo, especializada em corte masculino, degradê, barba, sobrancelha e tratamentos capilares.",
+    "telephone": "+55 11 91024-9213",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Padre João, 60",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "03637-000",
+      "addressCountry": "BR"
+    },
+    "areaServed": [
+      "Penha",
+      "Penha de França",
+      "Zona Leste de São Paulo"
+    ],
+    "openingHours": "Mo-Su 08:00-21:00",
+    "sameAs": [
+      "https://www.instagram.com/navalhas_barber_shop01?fqnt=MWViZDIybWs0cjEwbA=="
+    ],
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef"
+      },
+      "result": {
+        "@type": "Reservation",
+        "name": "Agendamento de horário na Navalhas Barber Shop"
+      }
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --surface: #141418;
+      --card: #18181d;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f5f5f7;
+      --muted: #a8a8b3;
+      --border: #282830;
+      --danger: #d94e4e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 12, 14, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--gold-soft);
+    }
+
+    .logo-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.84rem;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0c0c0e;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-danger {
+      background: rgba(217, 78, 78, 0.12);
+      color: #ff8b8b;
+      border-color: rgba(217, 78, 78, 0.4);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 36px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.14), transparent 55%);
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .photo-slot {
+      margin-top: 24px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      background: rgba(24, 24, 29, 0.75);
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-slot img:not([src]),
+    .photo-slot img[src=""] {
+      display: none;
+    }
+
+    .photo-placeholder {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .photo-placeholder strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .photo-slot.has-image {
+      border-style: solid;
+      border-color: var(--border);
+    }
+
+    .photo-slot.has-image .photo-placeholder {
+      display: none;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    .story-text p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .team-slot {
+      margin: 24px 0;
+      min-height: 240px;
+      aspect-ratio: 4 / 4;
+    }
+
+    .barbers-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .barber-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .barber-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .barber-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .barber-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      font-weight: 600;
+    }
+
+    /* Services */
+    .services-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .price-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 0.95rem;
+    }
+
+    .service-row:last-child {
+      border-bottom: none;
+    }
+
+    .service-price {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .payment-note {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .gallery-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .gallery-slot {
+      margin-top: 0;
+      min-height: 150px;
+      aspect-ratio: 1 / 1;
+      border-radius: 0;
+      border: none;
+    }
+
+    .gallery-caption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Booking & Info */
+    .info-list {
+      list-style: none;
+      margin: 18px 0 24px;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .cta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .cta-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    /* Admin Panel */
+    #admin-section {
+      background: #0d0d10;
+    }
+
+    .admin-shell {
+      background: #141418;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .admin-brand-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-tab {
+      background: #1c1c22;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .admin-box {
+      background: #19191f;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .admin-box-title {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #2e2e38;
+      background: #101014;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input[type="file"] {
+      padding: 8px;
+      font-size: 0.82rem;
+    }
+
+    .admin-preview {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .admin-preview:not([src]),
+    .admin-preview[src=""] {
+      display: none;
+    }
+
+    .admin-sticky-bar {
+      position: sticky;
+      bottom: 10px;
+      z-index: 25;
+      background: rgba(20, 20, 24, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--gold);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="logo-wrap">
+        <div class="logo-badge">✂</div>
+        <div>
+          <div class="logo-title">Navalhas</div>
+          <div class="logo-sub">Barber Shop</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button id="open-admin-btn" class="btn btn-outline" type="button">🔒 Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO / CAPA -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow" id="hero-eyebrow">Barbearia na Penha de França • São Paulo</div>
+        <h1 id="hero-heading">Tradição na <em id="hero-italic">Navalhas, estilo campeão.</em></h1>
+        <p class="lead" id="hero-subtitle">
+          Sua barbearia na Penha / Penha de França, Zona Leste de São Paulo. Cortes masculinos, degradê, barba e acabamentos com a equipe campeã do Hair Brasil. Faça seu agendamento exclusivamente pelo nosso link oficial.
+        </p>
+
+        <div class="hero-btns">
+          <a id="cta-hero-booking" href="https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef" target="_blank" rel="noopener" class="btn btn-gold">
+            Agendar horário
+          </a>
+          <a id="cta-hero-services" href="#servicos" class="btn btn-outline">Ver serviços</a>
+        </div>
+
+        <div class="stats-row">
+          <div>
+            <div class="stat-num" id="stat-years">17</div>
+            <div class="stat-label">Anos de Navalha</div>
+          </div>
+          <div>
+            <div class="stat-num" id="stat-barbers">3</div>
+            <div class="stat-label">Barbeiros na Penha</div>
+          </div>
+          <div>
+            <div class="stat-num">Hair Brasil</div>
+            <div class="stat-label">Equipe Campeã</div>
+          </div>
+        </div>
+
+        <div class="photo-slot" id="slot-banner">
+          <img id="img-banner" alt="Navalhas Barber Shop — Barbearia na Penha de França, São Paulo" />
+          <div class="photo-placeholder">
+            <strong>Foto de capa</strong>
+            Adicione no painel Admin
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRIA E EQUIPE -->
+    <section id="historia" class="block">
+      <div class="container">
+        <div class="section-tag">Nossa História • Penha de França, SP</div>
+        <h2 class="section-title" id="story-title">Da Bahia para a Penha de França, em São Paulo, com a Navalhas Barber Shop.</h2>
+
+        <div class="story-text" id="story-body">
+          <p>
+            A Navalhas Barber Shop nasceu do sonho de Isaac Trindade. Baiano, ele trouxe para a Penha de França, na Zona Leste de São Paulo, a disciplina e o capricho de quem aprendeu o ofício cedo e já soma 17 anos de profissão.
+          </p>
+          <p>
+            Ao lado do irmão Cassiano Oliveira, o Kaká Navalhas, transformou a barbearia na Penha em ponto de encontro para quem busca corte e barba de alto padrão. Depois chegou João Pedro, o Paraíba, completando um time que respira técnica e respeito pelo cliente.
+          </p>
+          <p>
+            Esse trabalho levou a equipe ao topo: a conquista no campeonato Hair Brasil, prova de que cada degradê, corte social e barba alinhada aqui na Penha é feito com nível de competição.
+          </p>
+        </div>
+
+        <div class="photo-slot team-slot" id="slot-team">
+          <img id="img-team" alt="Equipe Navalhas Barber Shop na Penha de França, São Paulo" />
+          <div class="photo-placeholder">
+            <strong>Foto da equipe</strong>
+            Adicione no painel Admin
+          </div>
+        </div>
+
+        <div class="barbers-grid" id="barbers-public-list"></div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS E PREÇOS -->
+    <section id="servicos" class="block">
+      <div class="container">
+        <div class="section-tag">Serviços e Preços na Penha</div>
+        <h2 class="section-title">Cortes, barba e tratamentos em São Paulo</h2>
+        <div class="services-stack" id="services-public-list"></div>
+        <p class="payment-note" id="payment-note">Pagamento em dinheiro, Pix ou cartão.</p>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="trabalhos" class="block">
+      <div class="container">
+        <div class="section-tag">Nosso Trabalho</div>
+        <h2 class="section-title">Galeria de cortes e conquistas</h2>
+        <div class="gallery-grid" id="gallery-public-list"></div>
+      </div>
+    </section>
+
+    <!-- AGENDAMENTO E CONTATO -->
+    <section id="agendamento" class="block">
+      <div class="container">
+        <div class="section-tag">Barbearia na Penha • Seu Próximo Corte</div>
+        <h2 class="section-title">Agende pelo nosso link oficial</h2>
+        <p style="color: var(--muted);">
+          Estamos localizados na <strong>R. Padre João, 60 — Penha de França, São Paulo - SP</strong>. Para escolher o serviço (corte masculino, barba, combos ou química), o barbeiro e o horário, faça seu agendamento exclusivamente pelo nosso link oficial.
+        </p>
+
+        <ul class="info-list">
+          <li>📍 <span id="info-location">R. Padre João, 60 - Penha de França, São Paulo - SP, 03637-000</span></li>
+          <li>📞 <span id="info-phone">+55 (11) 91024-9213</span></li>
+          <li>🕒 <span id="info-hours">Atendimento das 08h às 21h</span></li>
+        </ul>
+
+        <div class="cta-box">
+          <h3>Agendar horário na Navalhas Barber Shop</h3>
+          <p>O agendamento é feito somente na plataforma oficial. Acesse o link para consultar a disponibilidade na Penha de França e concluir sua reserva por lá.</p>
+          <a id="cta-box-booking" href="https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef" target="_blank" rel="noopener" class="btn btn-gold">
+            Ir para agendamento ↗
+          </a>
+        </div>
+
+        <div class="cta-box">
+          <h3>Gerenciar agendamentos</h3>
+          <p>Todos os agendamentos são realizados e gerenciados exclusivamente pelo link oficial.</p>
+          <a id="cta-manage-booking" href="https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef" target="_blank" rel="noopener" class="btn btn-outline">
+            Acessar meus horários ↗
+          </a>
+        </div>
+
+        <div class="cta-box" style="text-align: center;">
+          <div class="section-tag">A Navalhas Te Espera na Penha</div>
+          <h3 style="font-size: 1.6rem;">Vamos marcar?</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;">
+            <a id="cta-footer-booking" href="https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef" target="_blank" rel="noopener" class="btn btn-gold">
+              📅 Agendar pelo link oficial
+            </a>
+            <a id="cta-instagram" href="https://www.instagram.com/navalhas_barber_shop01?fqnt=MWViZDIybWs0cjEwbA==" target="_blank" rel="noopener" class="btn btn-outline">
+              ◎ Ver Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL ADMINISTRATIVO -->
+    <section id="admin-section" class="block hidden">
+      <div class="container">
+        <div class="admin-shell">
+          <div class="admin-brand-kicker">Navalhas Barber Shop</div>
+          <h2 class="section-title" style="margin-bottom: 10px;">Editar o site</h2>
+
+          <div id="login-box" class="admin-box">
+            <label>
+              E-mail
+              <input id="admin-email" type="email" placeholder="isaac@navalhas.com" autocomplete="username" />
+            </label>
+            <label>
+              Senha
+              <input id="admin-password" type="password" placeholder="••••••••" autocomplete="current-password" />
+            </label>
+            <button id="login-btn" class="btn btn-gold" type="button">Entrar</button>
+          </div>
+
+          <div id="editor-box" class="hidden">
+            <div class="admin-tabs">
+              <button class="admin-tab active" data-tab="capa" type="button">Capa</button>
+              <button class="admin-tab" data-tab="historia" type="button">História e equipe</button>
+              <button class="admin-tab" data-tab="servicos" type="button">Serviços e preços</button>
+              <button class="admin-tab" data-tab="galeria" type="button">Galeria</button>
+            </div>
+
+            <!-- ABA CAPA -->
+            <div id="tab-capa" class="admin-tab-panel">
+              <div class="admin-box">
+                <label>
+                  Tag superior
+                  <input id="edit-eyebrow" type="text" />
+                </label>
+                <label>
+                  Título principal
+                  <input id="edit-hero-prefix" type="text" />
+                </label>
+                <label>
+                  Trecho em itálico dourado
+                  <input id="edit-hero-italic" type="text" />
+                </label>
+                <label>
+                  Descrição da capa
+                  <textarea id="edit-subtitle" rows="3"></textarea>
+                </label>
+                <label>
+                  Texto do botão de agendamento
+                  <input id="edit-btn-booking-text" type="text" />
+                </label>
+                <label>
+                  Texto do botão de serviços
+                  <input id="edit-btn-services-text" type="text" />
+                </label>
+                <label>
+                  Link oficial de agendamento
+                  <input id="edit-booking-url" type="url" />
+                </label>
+                <label>
+                  Link do Instagram
+                  <input id="edit-instagram-url" type="url" />
+                </label>
+                <label>
+                  Endereço completo
+                  <input id="edit-location" type="text" />
+                </label>
+                <label>
+                  Horário de atendimento
+                  <input id="edit-hours" type="text" />
+                </label>
+                <label>
+                  Telefone / WhatsApp
+                  <input id="edit-phone" type="text" />
+                </label>
+              </div>
+
+              <div class="admin-box">
+                <div class="admin-box-title">Foto de capa</div>
+                <img id="preview-banner" class="admin-preview" alt="Prévia da foto de capa" />
+                <label>
+                  URL da foto (HTTPS)
+                  <input id="edit-img-banner" type="url" placeholder="https://..." />
+                </label>
+                <label>
+                  Enviar foto do aparelho
+                  <input id="file-banner" type="file" accept="image/*" />
+                </label>
+                <button id="remove-banner-btn" class="btn btn-danger btn-sm" type="button">Remover foto</button>
+              </div>
+            </div>
+
+            <!-- ABA HISTÓRIA E EQUIPE -->
+            <div id="tab-historia" class="admin-tab-panel hidden">
+              <div class="admin-box">
+                <label>
+                  Título da história
+                  <input id="edit-story-title" type="text" />
+                </label>
+                <label>
+                  Texto da história (separe parágrafos com linha em branco)
+                  <textarea id="edit-story-body" rows="6"></textarea>
+                </label>
+              </div>
+
+              <div class="admin-box">
+                <div class="admin-box-title">Foto da equipe</div>
+                <img id="preview-team" class="admin-preview" alt="Prévia da foto da equipe" />
+                <label>
+                  URL da foto (HTTPS)
+                  <input id="edit-img-team" type="url" placeholder="https://..." />
+                </label>
+                <label>
+                  Enviar foto do aparelho
+                  <input id="file-team" type="file" accept="image/*" />
+                </label>
+                <button id="remove-team-btn" class="btn btn-danger btn-sm" type="button">Remover foto</button>
+              </div>
+
+              <div id="admin-barbers-container"></div>
+            </div>
+
+            <!-- ABA SERVIÇOS E PREÇOS -->
+            <div id="tab-servicos" class="admin-tab-panel hidden">
+              <div id="admin-services-container"></div>
+              <div class="admin-box">
+                <label>
+                  Observação de pagamento
+                  <input id="edit-payment-note" type="text" />
+                </label>
+              </div>
+            </div>
+
+            <!-- ABA GALERIA -->
+            <div id="tab-galeria" class="admin-tab-panel hidden">
+              <div id="admin-gallery-container"></div>
+              <button id="add-gallery-btn" class="btn btn-outline btn-sm" type="button">+ Adicionar foto</button>
+            </div>
+
+            <div class="admin-sticky-bar">
+              <button id="save-btn" class="btn btn-gold" type="button">Salvar alterações</button>
+              <button id="reset-btn" class="btn btn-outline" type="button">Restaurar padrão</button>
+              <button id="logout-btn" class="btn btn-outline" type="button">Sair</button>
+            </div>
+          </div>
+
+          <p id="admin-status" class="status-msg"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Navalhas Barber Shop — Barbearia na Penha de França, São Paulo - SP. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyASfmWxTqT7Q7Vip7MrR5gfGXBh7kFrBu4",
+      authDomain: "navalhas-barber-1b9db.firebaseapp.com",
+      projectId: "navalhas-barber-1b9db",
+      storageBucket: "navalhas-barber-1b9db.firebasestorage.app",
+      messagingSenderId: "380826484492",
+      appId: "1:380826484492:web:3ddc025719123fe1111329",
+      measurementId: "G-G1JBEP68SJ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const configDocRef = doc(db, "navalhas_config", "principal");
+
+    const DEFAULT_DATA = {
+      eyebrow: "Barbearia na Penha de França • São Paulo",
+      heroPrefix: "Tradição na ",
+      heroItalic: "Navalhas, estilo campeão.",
+      subtitle: "Sua barbearia na Penha / Penha de França, Zona Leste de São Paulo. Cortes masculinos, degradê, barba e acabamentos com a equipe campeã do Hair Brasil. Faça seu agendamento exclusivamente pelo nosso link oficial.",
+      btnBookingText: "Agendar horário",
+      btnServicesText: "Ver serviços",
+      bookingUrl: "https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef",
+      instagramUrl: "https://www.instagram.com/navalhas_barber_shop01?fqnt=MWViZDIybWs0cjEwbA==",
+      location: "R. Padre João, 60 - Penha de França, São Paulo - SP, 03637-000",
+      hours: "Atendimento das 08h às 21h",
+      phone: "+55 (11) 91024-9213",
+      bannerUrl: "",
+      teamUrl: "",
+      storyTitle: "Da Bahia para a Penha de França, em São Paulo, com a Navalhas Barber Shop.",
+      storyBody: [
+        "A Navalhas Barber Shop nasceu do sonho de Isaac Trindade. Baiano, ele trouxe para a Penha de França, na Zona Leste de São Paulo, a disciplina e o capricho de quem aprendeu o ofício cedo e já soma 17 anos de profissão.",
+        "Ao lado do irmão Cassiano Oliveira, o Kaká Navalhas, transformou a barbearia na Penha em ponto de encontro para quem busca corte e barba de alto padrão. Depois chegou João Pedro, o Paraíba, completando um time que respira técnica e respeito pelo cliente.",
+        "Esse trabalho levou a equipe ao topo: a conquista no campeonato Hair Brasil, prova de que cada degradê, corte social e barba alinhada aqui na Penha é feito com nível de competição."
+      ].join("\n\n"),
+      barbers: [
+        {
+          icon: "✂",
+          name: "Isaac Trindade",
+          role: "Fundador",
+          description: "17 anos de profissão. Nascido na Bahia, é referência na Penha em degradê e acabamento na navalha."
+        },
+        {
+          icon: "✦",
+          name: "Kaká Navalhas",
+          role: "Barbeiro",
+          description: "Cassiano Oliveira, irmão do Isaac. Mestre em barba, desenhos e freestyle."
+        },
+        {
+          icon: "★",
+          name: "Paraíba",
+          role: "Barbeiro • 11 anos de profissão",
+          description: "João Pedro traz precisão e cortes modernos para quem quer sair na régua."
+        }
+      ],
+      serviceCategories: [
+        {
+          title: "Cortes",
+          items: [
+            { name: "Corte masculino", price: "45" },
+            { name: "Corte penteado", price: "60" },
+            { name: "Corte completo", price: "75" }
+          ]
+        },
+        {
+          title: "Combos",
+          items: [
+            { name: "Corte + sobrancelha", price: "50" },
+            { name: "Corte + barba", price: "80" }
+          ]
+        },
+        {
+          title: "Barba e sobrancelha",
+          items: [
+            { name: "Barba", price: "35" },
+            { name: "Sobrancelha", price: "10" }
+          ]
+        },
+        {
+          title: "Tratamentos e química",
+          items: [
+            { name: "Hidratação", price: "25" },
+            { name: "Progressiva", price: "100" },
+            { name: "Botox capilar", price: "100" },
+            { name: "Relaxamento", price: "70" },
+            { name: "Esfoliação facial", price: "45" },
+            { name: "Luzes", price: "150" },
+            { name: "Pigmentação", price: "30" }
+          ]
+        }
+      ],
+      paymentNote: "Pagamento em dinheiro, Pix ou cartão.",
+      gallery: [
+        { caption: "", url: "" },
+        { caption: "", url: "" },
+        { caption: "", url: "" },
+        { caption: "", url: "" },
+        { caption: "", url: "" },
+        { caption: "", url: "" }
+      ]
+    };
+
+    let currentState = structuredClone(DEFAULT_DATA);
+
+    const ui = {
+      openAdminBtn: document.getElementById("open-admin-btn"),
+      adminSection: document.getElementById("admin-section"),
+      loginBox: document.getElementById("login-box"),
+      editorBox: document.getElementById("editor-box"),
+      emailInput: document.getElementById("admin-email"),
+      passwordInput: document.getElementById("admin-password"),
+      loginBtn: document.getElementById("login-btn"),
+      logoutBtn: document.getElementById("logout-btn"),
+      saveBtn: document.getElementById("save-btn"),
+      resetBtn: document.getElementById("reset-btn"),
+      status: document.getElementById("admin-status"),
+      editEyebrow: document.getElementById("edit-eyebrow"),
+      editHeroPrefix: document.getElementById("edit-hero-prefix"),
+      editHeroItalic: document.getElementById("edit-hero-italic"),
+      editSubtitle: document.getElementById("edit-subtitle"),
+      editBtnBookingText: document.getElementById("edit-btn-booking-text"),
+      editBtnServicesText: document.getElementById("edit-btn-services-text"),
+      editBookingUrl: document.getElementById("edit-booking-url"),
+      editInstagramUrl: document.getElementById("edit-instagram-url"),
+      editLocation: document.getElementById("edit-location"),
+      editHours: document.getElementById("edit-hours"),
+      editPhone: document.getElementById("edit-phone"),
+      editImgBanner: document.getElementById("edit-img-banner"),
+      fileBanner: document.getElementById("file-banner"),
+      removeBannerBtn: document.getElementById("remove-banner-btn"),
+      editStoryTitle: document.getElementById("edit-story-title"),
+      editStoryBody: document.getElementById("edit-story-body"),
+      editImgTeam: document.getElementById("edit-img-team"),
+      fileTeam: document.getElementById("file-team"),
+      removeTeamBtn: document.getElementById("remove-team-btn"),
+      editPaymentNote: document.getElementById("edit-payment-note"),
+      addGalleryBtn: document.getElementById("add-gallery-btn")
+    };
+
+    function fileToCompressedDataUrl(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function applyPublicSite(data) {
+      document.getElementById("hero-eyebrow").textContent = data.eyebrow || DEFAULT_DATA.eyebrow;
+      const heroHeading = document.getElementById("hero-heading");
+      heroHeading.innerHTML = `${escapeHtml(data.heroPrefix ?? DEFAULT_DATA.heroPrefix)}<em>${escapeHtml(data.heroItalic ?? DEFAULT_DATA.heroItalic)}</em>`;
+      document.getElementById("hero-subtitle").textContent = data.subtitle || DEFAULT_DATA.subtitle;
+
+      const heroBooking = document.getElementById("cta-hero-booking");
+      heroBooking.textContent = data.btnBookingText || DEFAULT_DATA.btnBookingText;
+      const heroServices = document.getElementById("cta-hero-services");
+      heroServices.textContent = data.btnServicesText || DEFAULT_DATA.btnServicesText;
+
+      const bookingUrl = data.bookingUrl || DEFAULT_DATA.bookingUrl;
+      ["cta-hero-booking", "cta-box-booking", "cta-manage-booking", "cta-footer-booking"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = bookingUrl;
+      });
+
+      const instaEl = document.getElementById("cta-instagram");
+      if (instaEl) instaEl.href = data.instagramUrl || DEFAULT_DATA.instagramUrl;
+
+      document.getElementById("info-location").textContent = data.location || DEFAULT_DATA.location;
+      document.getElementById("info-hours").textContent = data.hours || DEFAULT_DATA.hours;
+      document.getElementById("info-phone").textContent = data.phone || DEFAULT_DATA.phone;
+      document.getElementById("payment-note").textContent = data.paymentNote || DEFAULT_DATA.paymentNote;
+
+      renderSlotImage(data.bannerUrl, "img-banner", "slot-banner");
+      renderSlotImage(data.teamUrl, "img-team", "slot-team");
+
+      document.getElementById("story-title").textContent = data.storyTitle || DEFAULT_DATA.storyTitle;
+      const storyBodyEl = document.getElementById("story-body");
+      const paragraphs = (data.storyBody || "")
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+      storyBodyEl.innerHTML = (paragraphs.length ? paragraphs : DEFAULT_DATA.storyBody.split("\n\n"))
+        .map((p) => `<p>${escapeHtml(p)}</p>`)
+        .join("");
+
+      const barbersList = data.barbers?.length ? data.barbers : DEFAULT_DATA.barbers;
+      document.getElementById("stat-barbers").textContent = String(barbersList.length);
+      document.getElementById("barbers-public-list").innerHTML = barbersList
+        .map(
+          (b) => `
+          <article class="barber-card">
+            <div class="barber-icon">${escapeHtml(b.icon || "✂")}</div>
+            <h3>${escapeHtml(b.name || "")}</h3>
+            <p>${escapeHtml(b.description || "")}</p>
+            <span class="pill">${escapeHtml(b.role || "")}</span>
+          </article>`
+        )
+        .join("");
+
+      const categories = data.serviceCategories?.length ? data.serviceCategories : DEFAULT_DATA.serviceCategories;
+      document.getElementById("services-public-list").innerHTML = categories
+        .map(
+          (cat) => `
+          <div class="price-card">
+            <h3>${escapeHtml(cat.title)}</h3>
+            ${(cat.items || [])
+              .map(
+                (item) => `
+                <div class="service-row">
+                  <span>${escapeHtml(item.name)}</span>
+                  <span class="service-price">R$ ${escapeHtml(item.price)}</span>
+                </div>`
+              )
+              .join("")}
+          </div>`
+        )
+        .join("");
+
+      const gallery = data.gallery?.length ? data.gallery : DEFAULT_DATA.gallery;
+      document.getElementById("gallery-public-list").innerHTML = gallery
+        .map((g, idx) => {
+          const hasUrl = Boolean((g.url || "").trim());
+          return `
+          <div class="gallery-card">
+            <div class="photo-slot gallery-slot ${hasUrl ? "has-image" : ""}">
+              ${hasUrl ? `<img src="${escapeAttr(g.url)}" alt="${escapeAttr(g.caption || `Corte na Penha ${idx + 1}`)}" />` : ""}
+              <div class="photo-placeholder"><strong>Foto ${idx + 1}</strong>Modo Admin</div>
+            </div>
+            ${g.caption ? `<div class="gallery-caption">${escapeHtml(g.caption)}</div>` : ""}
+          </div>`;
+        })
+        .join("");
+    }
+
+    function renderSlotImage(url, imgId, slotId) {
+      const imgEl = document.getElementById(imgId);
+      const slotEl = document.getElementById(slotId);
+      const clean = (url || "").trim();
+      if (clean) {
+        imgEl.src = clean;
+        slotEl.classList.add("has-image");
+      } else {
+        imgEl.removeAttribute("src");
+        slotEl.classList.remove("has-image");
+      }
+    }
+
+    function fillAdminInputs(data) {
+      ui.editEyebrow.value = data.eyebrow || "";
+      ui.editHeroPrefix.value = data.heroPrefix || "";
+      ui.editHeroItalic.value = data.heroItalic || "";
+      ui.editSubtitle.value = data.subtitle || "";
+      ui.editBtnBookingText.value = data.btnBookingText || "";
+      ui.editBtnServicesText.value = data.btnServicesText || "";
+      ui.editBookingUrl.value = data.bookingUrl || "";
+      ui.editInstagramUrl.value = data.instagramUrl || "";
+      ui.editLocation.value = data.location || DEFAULT_DATA.location;
+      ui.editHours.value = data.hours || "";
+      ui.editPhone.value = data.phone || "";
+
+      ui.editImgBanner.value = data.bannerUrl || "";
+      document.getElementById("preview-banner").src = data.bannerUrl || "";
+
+      ui.editStoryTitle.value = data.storyTitle || "";
+      ui.editStoryBody.value = data.storyBody || "";
+      ui.editImgTeam.value = data.teamUrl || "";
+      document.getElementById("preview-team").src = data.teamUrl || "";
+
+      ui.editPaymentNote.value = data.paymentNote || "";
+
+      renderAdminBarbers(data.barbers || DEFAULT_DATA.barbers);
+      renderAdminServices(data.serviceCategories || DEFAULT_DATA.serviceCategories);
+      renderAdminGallery(data.gallery || DEFAULT_DATA.gallery);
+    }
+
+    function renderAdminBarbers(barbers) {
+      const container = document.getElementById("admin-barbers-container");
+      container.innerHTML = barbers
+        .map(
+          (b, idx) => `
+          <div class="admin-box">
+            <div class="admin-box-title">Barbeiro ${idx + 1}</div>
+            <label>
+              Nome
+              <input class="barber-name" data-idx="${idx}" type="text" value="${escapeAttr(b.name)}" />
+            </label>
+            <label>
+              Cargo
+              <input class="barber-role" data-idx="${idx}" type="text" value="${escapeAttr(b.role)}" />
+            </label>
+            <label>
+              Descrição
+              <textarea class="barber-desc" data-idx="${idx}" rows="3">${escapeHtml(b.description)}</textarea>
+            </label>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderAdminServices(categories) {
+      const container = document.getElementById("admin-services-container");
+      container.innerHTML = categories
+        .map(
+          (cat, cIdx) => `
+          <div class="admin-box">
+            <div class="admin-box-title">${escapeHtml(cat.title)}</div>
+            ${(cat.items || [])
+              .map(
+                (item, sIdx) => `
+                <div style="border-top: 1px solid #282832; padding-top: 12px; margin-top: 12px;">
+                  <label>
+                    Serviço ${sIdx + 1}
+                    <input class="svc-name" data-c="${cIdx}" data-s="${sIdx}" type="text" value="${escapeAttr(item.name)}" />
+                  </label>
+                  <label>
+                    Preço (R$)
+                    <input class="svc-price" data-c="${cIdx}" data-s="${sIdx}" type="text" value="${escapeAttr(item.price)}" />
+                  </label>
+                  <button class="btn btn-danger btn-sm del-svc-btn" data-c="${cIdx}" data-s="${sIdx}" type="button">Excluir</button>
+                </div>`
+              )
+              .join("")}
+            <button class="btn btn-outline btn-sm add-svc-btn" data-c="${cIdx}" type="button" style="margin-top: 14px;">Adicionar serviço</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderAdminGallery(gallery) {
+      const container = document.getElementById("admin-gallery-container");
+      container.innerHTML = gallery
+        .map(
+          (g, idx) => `
+          <div class="admin-box">
+            <div class="admin-box-title">Imagem ${idx + 1}</div>
+            <label>
+              Legenda
+              <input class="gal-caption" data-idx="${idx}" type="text" value="${escapeAttr(g.caption || "")}" placeholder="Ex.: Corte degradê na Penha" />
+            </label>
+            <div style="font-size: 0.84rem; color: var(--muted); margin-bottom: 6px;">Foto ${idx + 1}</div>
+            ${g.url ? `<img class="admin-preview" src="${escapeAttr(g.url)}" alt="Prévia Foto ${idx + 1}" />` : ""}
+            <label>
+              URL da foto (HTTPS)
+              <input class="gal-url" data-idx="${idx}" type="url" value="${escapeAttr(g.url || "")}" placeholder="https://..." />
+            </label>
+            <label>
+              Enviar foto do aparelho
+              <input class="gal-file" data-idx="${idx}" type="file" accept="image/*" />
+            </label>
+            <button class="btn btn-danger btn-sm del-gal-btn" data-idx="${idx}" type="button">Remover foto</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    function collectFromAdminInputs() {
+      const barbers = currentState.barbers.map((b, idx) => ({
+        ...b,
+        name: document.querySelector(`.barber-name[data-idx="${idx}"]`)?.value.trim() ?? b.name,
+        role: document.querySelector(`.barber-role[data-idx="${idx}"]`)?.value.trim() ?? b.role,
+        description: document.querySelector(`.barber-desc[data-idx="${idx}"]`)?.value.trim() ?? b.description
+      }));
+
+      const serviceCategories = currentState.serviceCategories.map((cat, cIdx) => ({
+        title: cat.title,
+        items: (cat.items || []).map((item, sIdx) => ({
+          name: document.querySelector(`.svc-name[data-c="${cIdx}"][data-s="${sIdx}"]`)?.value.trim() ?? item.name,
+          price: document.querySelector(`.svc-price[data-c="${cIdx}"][data-s="${sIdx}"]`)?.value.trim() ?? item.price
+        }))
+      }));
+
+      const gallery = currentState.gallery.map((g, idx) => ({
+        caption: document.querySelector(`.gal-caption[data-idx="${idx}"]`)?.value.trim() ?? g.caption,
+        url: document.querySelector(`.gal-url[data-idx="${idx}"]`)?.value.trim() ?? g.url
+      }));
+
+      return {
+        eyebrow: ui.editEyebrow.value.trim(),
+        heroPrefix: ui.editHeroPrefix.value,
+        heroItalic: ui.editHeroItalic.value.trim(),
+        subtitle: ui.editSubtitle.value.trim(),
+        btnBookingText: ui.editBtnBookingText.value.trim(),
+        btnServicesText: ui.editBtnServicesText.value.trim(),
+        bookingUrl: ui.editBookingUrl.value.trim(),
+        instagramUrl: ui.editInstagramUrl.value.trim(),
+        location: ui.editLocation.value.trim(),
+        hours: ui.editHours.value.trim(),
+        phone: ui.editPhone.value.trim(),
+        bannerUrl: ui.editImgBanner.value.trim(),
+        storyTitle: ui.editStoryTitle.value.trim(),
+        storyBody: ui.editStoryBody.value.trim(),
+        teamUrl: ui.editImgTeam.value.trim(),
+        barbers,
+        serviceCategories,
+        paymentNote: ui.editPaymentNote.value.trim(),
+        gallery
+      };
+    }
+
+    document.querySelectorAll(".admin-tab").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        const target = tabBtn.dataset.tab;
+        document.querySelectorAll(".admin-tab").forEach((t) => t.classList.remove("active"));
+        tabBtn.classList.add("active");
+        document.querySelectorAll(".admin-tab-panel").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    ui.fileBanner.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      ui.status.textContent = "Preparando foto da capa...";
+      const dataUrl = await fileToCompressedDataUrl(file);
+      ui.editImgBanner.value = dataUrl;
+      document.getElementById("preview-banner").src = dataUrl;
+      ui.status.textContent = "Foto da capa carregada. Clique em Salvar alterações.";
+    });
+
+    ui.removeBannerBtn.addEventListener("click", () => {
+      ui.editImgBanner.value = "";
+      ui.fileBanner.value = "";
+      document.getElementById("preview-banner").removeAttribute("src");
+    });
+
+    ui.fileTeam.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      ui.status.textContent = "Preparando foto da equipe...";
+      const dataUrl = await fileToCompressedDataUrl(file);
+      ui.editImgTeam.value = dataUrl;
+      document.getElementById("preview-team").src = dataUrl;
+      ui.status.textContent = "Foto da equipe carregada. Clique em Salvar alterações.";
+    });
+
+    ui.removeTeamBtn.addEventListener("click", () => {
+      ui.editImgTeam.value = "";
+      ui.fileTeam.value = "";
+      document.getElementById("preview-team").removeAttribute("src");
+    });
+
+    document.getElementById("admin-services-container").addEventListener("click", (e) => {
+      currentState = collectFromAdminInputs();
+      if (e.target.classList.contains("add-svc-btn")) {
+        const cIdx = Number(e.target.dataset.c);
+        currentState.serviceCategories[cIdx].items.push({ name: "Novo serviço", price: "0" });
+        renderAdminServices(currentState.serviceCategories);
+      } else if (e.target.classList.contains("del-svc-btn")) {
+        const cIdx = Number(e.target.dataset.c);
+        const sIdx = Number(e.target.dataset.s);
+        currentState.serviceCategories[cIdx].items.splice(sIdx, 1);
+        renderAdminServices(currentState.serviceCategories);
+      }
+    });
+
+    ui.addGalleryBtn.addEventListener("click", () => {
+      currentState = collectFromAdminInputs();
+      currentState.gallery.push({ caption: "", url: "" });
+      renderAdminGallery(currentState.gallery);
+    });
+
+    document.getElementById("admin-gallery-container").addEventListener("click", (e) => {
+      if (e.target.classList.contains("del-gal-btn")) {
+        const idx = Number(e.target.dataset.idx);
+        currentState = collectFromAdminInputs();
+        currentState.gallery[idx].url = "";
+        renderAdminGallery(currentState.gallery);
+      }
+    });
+
+    document.getElementById("admin-gallery-container").addEventListener("change", async (e) => {
+      if (e.target.classList.contains("gal-file")) {
+        const idx = Number(e.target.dataset.idx);
+        const file = e.target.files?.[0];
+        if (!file) return;
+        ui.status.textContent = `Preparando Foto ${idx + 1}...`;
+        currentState = collectFromAdminInputs();
+        currentState.gallery[idx].url = await fileToCompressedDataUrl(file);
+        renderAdminGallery(currentState.gallery);
+        ui.status.textContent = `Foto ${idx + 1} carregada. Clique em Salvar alterações.`;
+      }
+    });
+
+    ui.saveBtn.addEventListener("click", async () => {
+      ui.status.textContent = "Salvando alterações no Firestore...";
+      const payload = collectFromAdminInputs();
+      currentState = payload;
+      try {
+        await setDoc(configDocRef, payload, { merge: true });
+        applyPublicSite(payload);
+        ui.status.textContent = "Alterações salvas com sucesso!";
+      } catch (err) {
+        ui.status.textContent = "Erro ao salvar: " + err.message;
+      }
+    });
+
+    ui.resetBtn.addEventListener("click", () => {
+      currentState = structuredClone(DEFAULT_DATA);
+      fillAdminInputs(currentState);
+      applyPublicSite(currentState);
+      ui.status.textContent = "Campos restaurados para o padrão. Clique em Salvar alterações para gravar.";
+    });
+
+    ui.openAdminBtn.addEventListener("click", () => {
+      ui.adminSection.classList.toggle("hidden");
+      if (!ui.adminSection.classList.contains("hidden")) {
+        ui.adminSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    ui.loginBtn.addEventListener("click", async () => {
+      ui.status.textContent = "Entrando...";
+      try {
+        await signInWithEmailAndPassword(auth, ui.emailInput.value.trim(), ui.passwordInput.value);
+        ui.status.textContent = "Login realizado.";
+      } catch (err) {
+        ui.status.textContent = "Erro ao entrar: " + err.message;
+      }
+    });
+
+    ui.logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      ui.status.textContent = "Sessão encerrada.";
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        ui.loginBox.classList.add("hidden");
+        ui.editorBox.classList.remove("hidden");
+        fillAdminInputs(currentState);
+      } else {
+        ui.loginBox.classList.remove("hidden");
+        ui.editorBox.classList.add("hidden");
+      }
+    });
+
+    async function loadConfig() {
+      try {
+        const snap = await getDoc(configDocRef);
+        if (snap.exists()) {
+          currentState = { ...structuredClone(DEFAULT_DATA), ...snap.data() };
+        }
+      } catch (err) {
+        console.warn("Erro ao carregar Firestore:", err);
+      }
+      applyPublicSite(currentState);
+      fillAdminInputs(currentState);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replaceAll("'", "&#39;");
+    }
+
+    loadConfig();
+  </script>
+</body>
+</html>
