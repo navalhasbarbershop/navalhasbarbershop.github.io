@@ -564,6 +564,13 @@
       margin-bottom: 12px;
     }
 
+    .admin-help {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: -6px;
+      margin-bottom: 12px;
+    }
+
     label {
       display: block;
       font-size: 0.84rem;
@@ -865,13 +872,14 @@
 
               <div class="admin-box">
                 <div class="admin-box-title">Foto de capa</div>
+                <p class="admin-help">Recomendado: informe o nome do arquivo no GitHub (ex.: IMG-20261109-WA0183.jpg) ou URL HTTPS.</p>
                 <img id="preview-banner" class="admin-preview" alt="Prévia da foto de capa" />
                 <label>
-                  URL da foto (HTTPS)
-                  <input id="edit-img-banner" type="url" placeholder="https://..." />
+                  Nome do arquivo no GitHub ou URL da foto
+                  <input id="edit-img-banner" type="text" placeholder="IMG-20261109-WA0183.jpg ou https://..." />
                 </label>
                 <label>
-                  Enviar foto do aparelho
+                  Enviar foto do aparelho (opcional — comprimida automaticamente)
                   <input id="file-banner" type="file" accept="image/*" />
                 </label>
                 <button id="remove-banner-btn" class="btn btn-danger btn-sm" type="button">Remover foto</button>
@@ -893,13 +901,14 @@
 
               <div class="admin-box">
                 <div class="admin-box-title">Foto da equipe</div>
+                <p class="admin-help">Recomendado: informe o nome do arquivo no GitHub (ex.: IMG-20261109-WA0182.jpg) ou URL HTTPS.</p>
                 <img id="preview-team" class="admin-preview" alt="Prévia da foto da equipe" />
                 <label>
-                  URL da foto (HTTPS)
-                  <input id="edit-img-team" type="url" placeholder="https://..." />
+                  Nome do arquivo no GitHub ou URL da foto
+                  <input id="edit-img-team" type="text" placeholder="IMG-20261109-WA0182.jpg ou https://..." />
                 </label>
                 <label>
-                  Enviar foto do aparelho
+                  Enviar foto do aparelho (opcional — comprimida automaticamente)
                   <input id="file-team" type="file" accept="image/*" />
                 </label>
                 <button id="remove-team-btn" class="btn btn-danger btn-sm" type="button">Remover foto</button>
@@ -968,6 +977,9 @@
       appId: "1:380826484492:web:3ddc025719123fe1111329",
       measurementId: "G-G1JBEP68SJ"
     };
+
+    const MAX_FIRESTORE_DOC_BYTES = 900000;
+    const MAX_SINGLE_DATA_URL_CHARS = 160000;
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1098,7 +1110,22 @@
       addGalleryBtn: document.getElementById("add-gallery-btn")
     };
 
-    function fileToCompressedDataUrl(file, maxWidth = 900, quality = 0.78) {
+    function resolveImageSrc(rawValue) {
+      const clean = String(rawValue ?? "").trim();
+      if (!clean) return "";
+      if (
+        clean.startsWith("https://") ||
+        clean.startsWith("http://") ||
+        clean.startsWith("data:image/") ||
+        clean.startsWith("./") ||
+        clean.startsWith("/")
+      ) {
+        return clean;
+      }
+      return encodeURI(clean);
+    }
+
+    function fileToCompressedDataUrl(file, maxWidth = 760, quality = 0.65) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -1106,11 +1133,21 @@
           img.onload = () => {
             const scale = Math.min(1, maxWidth / img.width);
             const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            let result = canvas.toDataURL("image/jpeg", quality);
+            if (result.length > MAX_SINGLE_DATA_URL_CHARS) {
+              const smallerCanvas = document.createElement("canvas");
+              const smallerScale = Math.min(1, 560 / img.width);
+              smallerCanvas.width = Math.max(1, Math.round(img.width * smallerScale));
+              smallerCanvas.height = Math.max(1, Math.round(img.height * smallerScale));
+              const sCtx = smallerCanvas.getContext("2d");
+              sCtx.drawImage(img, 0, 0, smallerCanvas.width, smallerCanvas.height);
+              result = smallerCanvas.toDataURL("image/jpeg", 0.58);
+            }
+            resolve(result);
           };
           img.onerror = reject;
           img.src = reader.result;
@@ -1118,6 +1155,10 @@
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
+    }
+
+    function estimateUtf8Bytes(obj) {
+      return new TextEncoder().encode(JSON.stringify(obj)).length;
     }
 
     function applyPublicSite(data) {
@@ -1194,11 +1235,12 @@
       const gallery = data.gallery?.length ? data.gallery : DEFAULT_DATA.gallery;
       document.getElementById("gallery-public-list").innerHTML = gallery
         .map((g, idx) => {
-          const hasUrl = Boolean((g.url || "").trim());
+          const src = resolveImageSrc(g.url);
+          const hasUrl = Boolean(src);
           return `
           <div class="gallery-card">
             <div class="photo-slot gallery-slot ${hasUrl ? "has-image" : ""}">
-              ${hasUrl ? `<img src="${escapeAttr(g.url)}" alt="${escapeAttr(g.caption || `Corte na Penha ${idx + 1}`)}" />` : ""}
+              ${hasUrl ? `<img src="${escapeAttr(src)}" alt="${escapeAttr(g.caption || `Corte na Penha ${idx + 1}`)}" />` : ""}
               <div class="photo-placeholder"><strong>Foto ${idx + 1}</strong>Modo Admin</div>
             </div>
             ${g.caption ? `<div class="gallery-caption">${escapeHtml(g.caption)}</div>` : ""}
@@ -1210,13 +1252,23 @@
     function renderSlotImage(url, imgId, slotId) {
       const imgEl = document.getElementById(imgId);
       const slotEl = document.getElementById(slotId);
-      const clean = (url || "").trim();
-      if (clean) {
-        imgEl.src = clean;
+      const src = resolveImageSrc(url);
+      if (src) {
+        imgEl.src = src;
         slotEl.classList.add("has-image");
       } else {
         imgEl.removeAttribute("src");
         slotEl.classList.remove("has-image");
+      }
+    }
+
+    function setPreviewImage(imgId, rawUrl) {
+      const el = document.getElementById(imgId);
+      const src = resolveImageSrc(rawUrl);
+      if (src) {
+        el.src = src;
+      } else {
+        el.removeAttribute("src");
       }
     }
 
@@ -1234,12 +1286,12 @@
       ui.editPhone.value = data.phone || "";
 
       ui.editImgBanner.value = data.bannerUrl || "";
-      document.getElementById("preview-banner").src = data.bannerUrl || "";
+      setPreviewImage("preview-banner", data.bannerUrl || "");
 
       ui.editStoryTitle.value = data.storyTitle || "";
       ui.editStoryBody.value = data.storyBody || "";
       ui.editImgTeam.value = data.teamUrl || "";
-      document.getElementById("preview-team").src = data.teamUrl || "";
+      setPreviewImage("preview-team", data.teamUrl || "");
 
       ui.editPaymentNote.value = data.paymentNote || "";
 
@@ -1305,7 +1357,9 @@
       const container = document.getElementById("admin-gallery-container");
       container.innerHTML = gallery
         .map(
-          (g, idx) => `
+          (g, idx) => {
+            const previewSrc = resolveImageSrc(g.url);
+            return `
           <div class="admin-box">
             <div class="admin-box-title">Imagem ${idx + 1}</div>
             <label>
@@ -1313,17 +1367,18 @@
               <input class="gal-caption" data-idx="${idx}" type="text" value="${escapeAttr(g.caption || "")}" placeholder="Ex.: Corte degradê na Penha" />
             </label>
             <div style="font-size: 0.84rem; color: var(--muted); margin-bottom: 6px;">Foto ${idx + 1}</div>
-            ${g.url ? `<img class="admin-preview" src="${escapeAttr(g.url)}" alt="Prévia Foto ${idx + 1}" />` : ""}
+            ${previewSrc ? `<img class="admin-preview" src="${escapeAttr(previewSrc)}" alt="Prévia Foto ${idx + 1}" />` : ""}
             <label>
-              URL da foto (HTTPS)
-              <input class="gal-url" data-idx="${idx}" type="url" value="${escapeAttr(g.url || "")}" placeholder="https://..." />
+              Nome do arquivo no GitHub ou URL da foto
+              <input class="gal-url" data-idx="${idx}" type="text" value="${escapeAttr(g.url || "")}" placeholder="IMG-20261109-WA0183.jpg ou https://..." />
             </label>
             <label>
-              Enviar foto do aparelho
+              Enviar foto do aparelho (opcional — comprimida automaticamente)
               <input class="gal-file" data-idx="${idx}" type="file" accept="image/*" />
             </label>
             <button class="btn btn-danger btn-sm del-gal-btn" data-idx="${idx}" type="button">Remover foto</button>
-          </div>`
+          </div>`;
+          }
         )
         .join("");
     }
@@ -1383,14 +1438,19 @@
       });
     });
 
+    ui.editImgBanner.addEventListener("input", () => {
+      ui.fileBanner.value = "";
+      setPreviewImage("preview-banner", ui.editImgBanner.value);
+    });
+
     ui.fileBanner.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       ui.status.textContent = "Preparando foto da capa...";
       const dataUrl = await fileToCompressedDataUrl(file);
       ui.editImgBanner.value = dataUrl;
-      document.getElementById("preview-banner").src = dataUrl;
-      ui.status.textContent = "Foto da capa carregada. Clique em Salvar alterações.";
+      setPreviewImage("preview-banner", dataUrl);
+      ui.status.textContent = "Foto da capa carregada. Para economizar espaço no banco, prefira usar o nome do arquivo no GitHub. Clique em Salvar alterações.";
     });
 
     ui.removeBannerBtn.addEventListener("click", () => {
@@ -1399,14 +1459,19 @@
       document.getElementById("preview-banner").removeAttribute("src");
     });
 
+    ui.editImgTeam.addEventListener("input", () => {
+      ui.fileTeam.value = "";
+      setPreviewImage("preview-team", ui.editImgTeam.value);
+    });
+
     ui.fileTeam.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       ui.status.textContent = "Preparando foto da equipe...";
       const dataUrl = await fileToCompressedDataUrl(file);
       ui.editImgTeam.value = dataUrl;
-      document.getElementById("preview-team").src = dataUrl;
-      ui.status.textContent = "Foto da equipe carregada. Clique em Salvar alterações.";
+      setPreviewImage("preview-team", dataUrl);
+      ui.status.textContent = "Foto da equipe carregada. Para economizar espaço no banco, prefira usar o nome do arquivo no GitHub. Clique em Salvar alterações.";
     });
 
     ui.removeTeamBtn.addEventListener("click", () => {
@@ -1444,6 +1509,21 @@
       }
     });
 
+    document.getElementById("admin-gallery-container").addEventListener("input", (e) => {
+      if (e.target.classList.contains("gal-url")) {
+        const idx = Number(e.target.dataset.idx);
+        const box = e.target.closest(".admin-box");
+        const prev = box?.querySelector("img.admin-preview");
+        const src = resolveImageSrc(e.target.value);
+        if (prev && src) {
+          prev.src = src;
+        }
+        if (currentState.gallery[idx]) {
+          currentState.gallery[idx].url = e.target.value;
+        }
+      }
+    });
+
     document.getElementById("admin-gallery-container").addEventListener("change", async (e) => {
       if (e.target.classList.contains("gal-file")) {
         const idx = Number(e.target.dataset.idx);
@@ -1458,8 +1538,15 @@
     });
 
     ui.saveBtn.addEventListener("click", async () => {
-      ui.status.textContent = "Salvando alterações no Firestore...";
       const payload = collectFromAdminInputs();
+      const totalBytes = estimateUtf8Bytes(payload);
+      if (totalBytes > MAX_FIRESTORE_DOC_BYTES) {
+        ui.status.textContent =
+          `Limite do Firestore atingido (${totalBytes.toLocaleString("pt-BR")} bytes). Remova fotos enviadas do aparelho e use o nome do arquivo no GitHub (ex.: IMG-20261109-WA0183.jpg).`;
+        return;
+      }
+
+      ui.status.textContent = "Salvando alterações no Firestore...";
       currentState = payload;
       try {
         await setDoc(configDocRef, payload, { merge: true });
